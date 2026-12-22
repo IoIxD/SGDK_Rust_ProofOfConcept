@@ -1,0 +1,19 @@
+[unstable]
+build-std = ["panic_abort", "core", "alloc"]
+
+[target.m68k-unknown-none-elf]
+# as we're building for ELF, the m68k-linux linker should be adequate
+linker = "/home/gavin/.sgdkx/data/m68k-elf-toolchain/bin/m68k-elf-ld"
+rustflags = [
+    "-C",
+    "relocation-model=static",
+    "-C",
+    "code-model=medium",
+    "-C",
+    "target-cpu=M68000",
+]
+
+# the mold linker also supports m68k, remove the above line and uncomment the
+# following ones to use that instead
+# linker = "clang"
+# rustflags = ["-C", "link-arg=-fuse-ld=/path/to/mold/binary"]
