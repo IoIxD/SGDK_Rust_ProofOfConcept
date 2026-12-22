@@ -12,3 +12,4 @@ build-std = ["core"]
 crate-type = ["staticlib"]
 test = false
 bench = false
+opt-level = ["z"]

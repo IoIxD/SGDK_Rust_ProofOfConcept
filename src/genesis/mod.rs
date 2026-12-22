@@ -274,6 +274,35 @@ pub const FASTFIX32_INT_BITS: u32 = 16;
 pub const FASTFIX32_FRAC_BITS: u32 = 16;
 pub const FASTFIX32_INT_MASK: u32 = 4294901760;
 pub const FASTFIX32_FRAC_MASK: u32 = 65535;
+
+#[macro_export]
+macro_rules! FIX16 {
+    ($value:expr) => {
+        ((($value as u64) * (1 << crate::genesis::FIX16_FRAC_BITS) as u64) as crate::genesis::fix16)
+    };
+}
+
+#[macro_export]
+macro_rules! FIX32 {
+    ($value:expr) => {
+        ((($value as u64) * (1 << crate::genesis::FIX32_FRAC_BITS) as u64) as crate::genesis::fix32)
+    };
+}
+#[macro_export]
+macro_rules! FASTFIX16 {
+    ($value:expr) => {
+        ((($value as u64) * (1 << crate::genesis::FASTFIX16_FRAC_BITS) as u64)
+            as crate::genesis::fastfix16)
+    };
+}
+#[macro_export]
+macro_rules! FASTFIX32 {
+    ($value:expr) => {
+        ((($value as u64) * (1 << crate::genesis::FASTFIX32_FRAC_BITS) as u64)
+            as crate::genesis::fastfix32)
+    };
+}
+
 #[doc = "  \\brief\n      VDP Data port address."]
 pub const VDP_DATA_PORT: u32 = 12582912;
 #[doc = "  \\brief\n      VDP Control port address."]
@@ -339,6 +368,87 @@ pub const PAL1: u32 = 1;
 pub const PAL2: u32 = 2;
 #[doc = "  \\brief\n      Palette 3"]
 pub const PAL3: u32 = 3;
+
+#[macro_export]
+macro_rules! VDP_READ_VRAM_ADDR {
+    ($adr:expr) => {
+        ((0x0000 + (($adr) & 0x3FFF)) << 16) + ((($adr) >> 14) | 0x00)
+    };
+}
+#[macro_export]
+macro_rules! VDP_READ_CRAM_ADDR {
+    ($adr:expr) => {
+        ((0x0000 + (($adr) & 0x7F)) << 16) + 0x20
+    };
+}
+#[macro_export]
+macro_rules! VDP_READ_VSRAM_ADDR {
+    ($adr:expr) => {
+        ((0x0000 + (($adr) & 0x7F)) << 16) + 0x10
+    };
+}
+#[macro_export]
+macro_rules! VDP_WRITE_VRAM_ADDR {
+    ($adr:expr) => {
+        ((0x4000 + (($adr) & 0x3FFF)) << 16) + ((($adr) >> 14) | 0x00)
+    };
+}
+#[macro_export]
+macro_rules! VDP_WRITE_CRAM_ADDR {
+    ($adr:expr) => {
+        ((0xC000 + (($adr) & 0x7F)) << 16) + 0x00
+    };
+}
+#[macro_export]
+macro_rules! VDP_WRITE_VSRAM_ADDR {
+    ($adr:expr) => {
+        ((0x4000 + (($adr) & 0x7F)) << 16) + 0x10
+    };
+}
+#[macro_export]
+macro_rules! VDP_DMA_VRAM_ADDR {
+    ($adr:expr) => {
+        ((0x4000 + (($adr) & 0x3FFF)) << 16) + ((($adr) >> 14) | 0x80)
+    };
+}
+#[macro_export]
+macro_rules! VDP_DMA_CRAM_ADDR {
+    ($adr:expr) => {
+        ((0xC000 + (($adr) & 0x7F)) << 16) + 0x80
+    };
+}
+#[macro_export]
+macro_rules! VDP_DMA_VSRAM_ADDR {
+    ($adr:expr) => {
+        ((0x4000 + (($adr) & 0x7F)) << 16) + 0x90
+    };
+}
+#[macro_export]
+macro_rules! VDP_DMA_VRAMCOPY_ADDR {
+    ($adr:expr) => {
+        ((0x4000 + (($adr) & 0x3FFF)) << 16) + ((($adr) >> 14) | 0xC0)
+    };
+}
+#[macro_export]
+macro_rules! VDP_VERT_SCROLL {
+    ($adr:expr) => {
+        VDP_WRITE_VSRAM_ADDR!($adr)
+    };
+}
+#[macro_export]
+macro_rules! VDP_HORZ_SCROLL {
+    ($adr:expr) => {
+        VDP_WRITE_VRAM_ADDR!(VDP_SCROLL_H + ($adr))
+    };
+}
+
+#[macro_export]
+macro_rules! GET_VDP_STATUS {
+    ($flag:expr) => {
+        ((*(vu16*)(VDP_CTRL_PORT)) & ($flag))
+    };
+}
+
 #[doc = "  \\brief\n      VRAM destination for DMA operation."]
 pub const DMA_VRAM: u32 = 0;
 #[doc = "  \\brief\n      CRAM destination for DMA operation."]
@@ -389,6 +499,32 @@ pub const BMP_PITCH_SFT: u32 = 7;
 #[doc = "  \\brief\n          Bitmap scanline pitch (number of byte per scanline): 128"]
 pub const BMP_PITCH: u32 = 128;
 pub const BMP_PITCH_MASK: u32 = 127;
+
+#[macro_export]
+macro_rules! BMP_GENBMP16_WIDTH {
+    ($genbmp16:expr) => {
+        ($genbmp16)[0]
+    };
+}
+#[macro_export]
+macro_rules! BMP_GENBMP16_HEIGHT {
+    ($genbmp16:expr) => {
+        ($genbmp16)[1]
+    };
+}
+#[macro_export]
+macro_rules! BMP_GENBMP16_PALETTE {
+    ($genbmp16:expr) => {
+        (&(($genbmp16)[2]))
+    };
+}
+#[macro_export]
+macro_rules! BMP_GENBMP16_IMAGE {
+    ($genbmp16:expr) => {
+        (&(($genbmp16)[18]))
+    };
+}
+
 pub const BMP_BASE_TILE_INDEX: u32 = 16;
 pub const BMP_FB0_TILE_INDEX: u32 = 16;
 pub const BMP_FB1_TILE_INDEX: u32 = 656;
@@ -427,6 +563,14 @@ pub const COMPRESSION_LZ4W: u32 = 2;
 pub const OBJ_ALLOCATED: u32 = 32768;
 #[doc = "  \\brief\n      Maximum size of Sprite Attribute Table (128 in VRAM but limited to 80 in VDP anyway)"]
 pub const SAT_MAX_SIZE: u32 = 80;
+
+#[macro_export]
+macro_rules! SPRITE_SIZE {
+    ($w:expr, $h:expr) => {
+        (((($w) - 1) << 2) | (($h) - 1))
+    };
+}
+
 #[doc = "  \\brief\n      No collision type"]
 pub const COLLISION_TYPE_NONE: u32 = 0;
 #[doc = "  \\brief\n      Bouding box collision type (Box structure)"]
@@ -826,6 +970,36 @@ pub struct DMAOpInfo {
     pub regAddrHAddrL: u32_,
     pub regCtrlWrite: u32_,
 }
+
+#[macro_export]
+macro_rules! RGB24_TO_VDPCOLOR {
+    ($color:expr) => {{
+        let r = ($color & 0xFF0000) + 0x100000;
+        let g = ($color & 0x00FF00) + 0x1000;
+        let b = ($color & 0x0000FF) + 0x10;
+
+        ((((if r < 0xFF0000 { r } else { 0xFF0000 }) >> 20) & crate::genesis::VDPPALETTE_REDMASK)
+            | (((if g < 0xFF00 { g } else { 0xFF00 }) >> 8) & crate::genesis::VDPPALETTE_GREENMASK)
+            | (((if b < 0xFF { b } else { 0xFF }) << 4) & crate::genesis::VDPPALETTE_BLUEMASK))
+            as u16
+    }};
+}
+#[macro_export]
+macro_rules! RGB3_3_3_TO_VDPCOLOR {
+    ($r:expr, $g:expr, $b:expr) => {
+        (((r) & 7) << VDPPALETTE_REDSFT)
+            | (((g) & 7) << VDPPALETTE_GREENSFT)
+            | (((b) & 7) << VDPPALETTE_BLUESFT)
+    };
+}
+
+#[macro_export]
+macro_rules! RGB8_8_8_TO_VDPCOLOR {
+    ($r:expr, $g:expr, $b:expr) => {
+        RGB24_TO_VDPCOLOR!(((((b) << 0) & 0xFF) | (((g) & 0xFF) << 8) | (((r) & 0xFF) << 16)))
+    };
+}
+
 #[doc = "  \\brief\n      Palette structure contains color data.\n\n  \\param length\n      Size of this palette.\n  \\param dat\n      Color data."]
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]

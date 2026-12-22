@@ -11,7 +11,7 @@
 #
 # ifeq ($(BUILD_TYPE),debug)
 # OPT ?= -O0
-# override CFLAGS := $(filter-out -O1,$(CFLAGS)) $(OPT) -l:./target/m68k-unknown-none-elf/debug/libblart_dash_6.a
+# override CFLAGS := $(filter-out -O1,$(CFLAGS)) $(OPT) -l:./target/m68k-unknown-none-elf/debug/libsgdk_rust_example_6.a
 # ifndef SGDK_DEBUG
 # override LIBMD := $(LIB)/libmd.a
 # endif
@@ -103,7 +103,7 @@ release: FLAGS= $(DEFAULT_FLAGS) -O3 -fuse-linker-plugin -fno-web -fno-gcse -fom
 release: CFLAGS= $(FLAGS)
 release: AFLAGS= $(FLAGS)
 release: LIBMD= $(LIB)/libmd.a
-release: LIBRUST= -l:./target/m68k-unknown-none-elf/release/libblart_dash_6.a
+release: LIBRUST= -l:./target/m68k-unknown-none-elf/release/libsgdk_rust_example.a
 release: $(OUT)/rom.bin $(OUT)/symbol.txt
 release: padROM
 .PHONY: release padROM
@@ -114,7 +114,7 @@ debug: FLAGS= $(DEFAULT_FLAGS) -O1 -DDEBUG=1
 debug: CFLAGS= $(FLAGS) -ggdb -g
 debug: AFLAGS= $(FLAGS)
 debug: LIBMD= $(LIB)/libmd_debug.a
-debug: LIBRUST= -l:./target/m68k-unknown-none-elf/debug/libblart_dash_6.a
+debug: LIBRUST= -l:./target/m68k-unknown-none-elf/debug/libsgdk_rust_example.a
 debug: $(OUT)/rom.bin $(OUT)/rom.out $(OUT)/symbol.txt
 debug: injectSymbolsInROM
 debug: padROM
